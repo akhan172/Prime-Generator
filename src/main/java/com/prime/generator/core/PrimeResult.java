@@ -1,0 +1,35 @@
+package com.prime.generator.core;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Objects;
+
+public record PrimeResult (
+        long start,
+        long end,
+        PrimeStrategy strategy,
+        List<Long> primes,
+        Duration elapsed
+){
+    public PrimeResult{
+        // Null Validation
+        Objects.requireNonNull(strategy, "strategy cannot be null");
+        Objects.requireNonNull(primes, "primes cannot be null");
+        Objects.requireNonNull(elapsed, "elapsed cannot be null");
+
+        // Range Validation
+        if(start>end){
+            throw new InvalidRangeException("Start cannot be greater than end");
+        }
+        // Duration validation
+        if (elapsed.isNegative()) {
+            throw new IllegalArgumentException("Elapsed duration cannot be negative");
+        }
+
+        // Defensive Copying
+        primes = List.copyOf(primes);
+    }
+    public int count(){
+        return primes.size();
+    }
+}

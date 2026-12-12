@@ -2,7 +2,7 @@ package com.prime.generator.core;
 
 import java.util.List;
 
-public interface PrimeGeneration {
-    List<Integer> generatePrime(int start, int end);
+public interface PrimeGenerator {
+    List<Long> generatePrimes(long start, long end);
     PrimeStrategy getStrategy();
 }
