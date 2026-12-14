@@ -41,9 +41,9 @@ public class SegmentSieve implements PrimeGenerator {
         for(long i=start; i<=end; i++){
             if(isPrime[Math.toIntExact(i-start)]){
                 primes.add(i);
-                //Overflow check
-                if(i == end) break;
             }
+            //Overflow check
+            if(i == end) break;
         }
         return primes;
     }
