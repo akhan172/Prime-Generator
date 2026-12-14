@@ -25,17 +25,24 @@ public class SegmentSieve implements PrimeGenerator {
 
         //Step-3
         for(long prime : basePrime){
-            long fmir = ((start+prime-1)/prime)*prime;
+            //finding first multiple
+            long fmir = start + (prime - start % prime) % prime;
+            //selecting the starting point
             long st = Math.max(fmir, prime*prime);
-
             for(long mul = st; mul <= end; mul+=prime){
-                isPrime[Math.toIntExact((int) mul - start)]=false;
+
+                isPrime[Math.toIntExact( mul - start)]=false;
+
+                //Overflow protection
+                if(end - mul < prime) break;
             }
         }
         List<Long> primes = new ArrayList<>();
         for(long i=start; i<=end; i++){
             if(isPrime[Math.toIntExact(i-start)]){
                 primes.add(i);
+                //Overflow check
+                if(i == end) break;
             }
         }
         return primes;

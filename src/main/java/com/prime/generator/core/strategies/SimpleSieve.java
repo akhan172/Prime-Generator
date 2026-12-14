@@ -10,6 +10,7 @@ import java.util.List;
 public class SimpleSieve implements PrimeGenerator {
     @Override
     public List<Long> generatePrimes(long start, long end) {
+        start=Math.max(start, 2L);
         if(end<2) return List.of();
 
         // Bool array
