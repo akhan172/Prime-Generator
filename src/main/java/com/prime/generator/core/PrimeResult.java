@@ -1,6 +1,7 @@
 package com.prime.generator.core;
 
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -8,7 +9,7 @@ public record PrimeResult (
         long start,
         long end,
         PrimeStrategy strategy,
-        List<Long> primes,
+        long[] primes,
         Duration elapsed
 ){
     public PrimeResult{
@@ -27,9 +28,9 @@ public record PrimeResult (
         }
 
         // Defensive Copying
-        primes = List.copyOf(primes);
+        //primes = List.copyOf(primes);
     }
     public int count(){
-        return primes.size();
+        return primes.length;
     }
 }

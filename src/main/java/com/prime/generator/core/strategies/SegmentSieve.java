@@ -1,55 +1,87 @@
 package com.prime.generator.core.strategies;
 
+import com.prime.generator.core.HelperClass;
 import com.prime.generator.core.PrimeGenerator;
 import com.prime.generator.core.PrimeStrategy;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class SegmentSieve implements PrimeGenerator {
+
+    public static final long SEG_SIZE = 1_000_000;
+    private final HelperClass hc = new HelperClass();
+    private final SimpleSieve simpleSieve = new SimpleSieve();
+
     @Override
-    public List<Long> generatePrimes(long start, long end) {
+    public long[] generatePrimes(long start, long end) {
+        if(!hc.validate(start, end, getStrategy())){
+            return new long[0];
+        }
+
         // neglecting all negatives
         start = Math.max(start,2);
 
-        // Edge case handling
-        if(end<start) return List.of();
 
         // Step-1
-        List<Long> basePrime = new SimpleSieve().generatePrimes(0L, (long) Math.floor(Math.sqrt(end)));
+        long[] basePrimes = simpleSieve.generatePrimes(2L,  isqrt(end));
+        // Buffer Array
+        long[] buffer = new long[hc.estimateCap(start, end)];
+        int cnt =0;
 
-        //Boolean array set Step-2
-        boolean[] isPrime = new boolean[Math.toIntExact(end - start + 1)];
-        Arrays.fill(isPrime, true);
+        boolean[] isComposite = new boolean[(int)SEG_SIZE];
 
-        //Step-3
-        for(long prime : basePrime){
-            //finding first multiple
-            long fmir = start + (prime - start % prime) % prime;
-            //selecting the starting point
-            long st = Math.max(fmir, prime*prime);
-            for(long mul = st; mul <= end; mul+=prime){
+        //Step-2 breaking is fixed segments of size 10^6
+        for(long low = start; low<=end; low+=SEG_SIZE){
+            long high = (end-low < SEG_SIZE)? end : low+SEG_SIZE-1L;
+            int segLen = (int)(high-low+1);
 
-                isPrime[Math.toIntExact( mul - start)]=false;
+            Arrays.fill(isComposite, 0, segLen, false);
 
-                //Overflow protection
-                if(end - mul < prime) break;
+            //Step-3 Mark multiples of each base prime within [low, high]
+            for (long prime : basePrimes) {
+                //finding first multiple
+                long fmir = low + (prime - low % prime) % prime;
+                long st = Math.max(fmir, prime * prime);
+
+                for (long mul = st; mul <= high; mul += prime) {
+                    isComposite[(int)(mul - low)] = true;
+
+                    //Overflow protection
+                    if (high - mul < prime)
+                        break;
+                }
             }
-        }
-        List<Long> primes = new ArrayList<>();
-        for(long i=start; i<=end; i++){
-            if(isPrime[Math.toIntExact(i-start)]){
-                primes.add(i);
+
+            //collecting primes in buffer
+            for (long i = low; i <= high; i++) {
+                if (!isComposite[(int) (i - low)]) {
+                   if(cnt == buffer.length){
+                       buffer= hc.growBuffer(buffer);
+                   }
+                   buffer[cnt++]=i;
+                }
+                if (i== high) break;
             }
-            //Overflow check
-            if(i == end) break;
+            if (high == end) break;
         }
-        return primes;
+        return Arrays.copyOf(buffer, cnt);
     }
 
     @Override
     public PrimeStrategy getStrategy() {
         return PrimeStrategy.SEGMENT_SIEVE;
+    }
+
+    private long isqrt(long n) {
+        long r = (long) Math.sqrt(n);
+
+        while ((r + 1L)  <= n/(r + 1L) ) { //division avoids overflow
+            r++;
+        }
+
+        while (r > n/r) {
+            r--;
+        }
+        return r;
     }
 }

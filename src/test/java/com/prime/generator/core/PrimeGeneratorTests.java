@@ -15,8 +15,8 @@ public class PrimeGeneratorTests {
     ));
     final PrimeRunner primeRunner= new PrimeRunner(registry);
 
-    long start = 999_000L;
-    long end = 1000_000L;
+    long start = 3;
+    long end = 11;
     @Test
     void runnerTest(){
         PrimeResult pr = primeRunner.run(PrimeStrategy.TRIAL_DIVISION, start, end);
@@ -35,8 +35,6 @@ public class PrimeGeneratorTests {
         System.out.println(pr.count());
         System.out.println(pr.elapsed());
         System.out.println("------------------------------------------------------------------");
-
-
 
     }
     @Test

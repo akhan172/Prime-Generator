@@ -21,7 +21,7 @@ public final class PrimeRunner {
         PrimeGenerator generator = registry.get(strategy);
 
         long t0 = System.nanoTime();
-        List<Long> primes = generator.generatePrimes(start, end);
+        long[] primes = generator.generatePrimes(start, end);
         long t1 = System.nanoTime() - t0;
 
         return new PrimeResult(start, end, strategy, primes, Duration.ofNanos(t1));

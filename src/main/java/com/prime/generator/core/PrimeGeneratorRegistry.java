@@ -1,5 +1,7 @@
 package com.prime.generator.core;
 
+import com.prime.generator.core.strategies.SegmentSieve;
+import com.prime.generator.core.strategies.SimpleSieve;
 import com.prime.generator.core.strategies.TrialDivisionStrategy;
 
 import java.util.*;
@@ -9,7 +11,11 @@ public class PrimeGeneratorRegistry {
 
     // No Arg Constructor
     public PrimeGeneratorRegistry(){
-        this(List.of(new TrialDivisionStrategy()));
+        this(List.of(
+                new TrialDivisionStrategy(),
+                new SegmentSieve(),
+                new SimpleSieve()
+        ));
     }
 
     public PrimeGeneratorRegistry(Collection<? extends PrimeGenerator> avlGenerators) {

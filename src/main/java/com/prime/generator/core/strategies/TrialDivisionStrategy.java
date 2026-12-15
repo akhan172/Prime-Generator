@@ -1,56 +1,49 @@
 package com.prime.generator.core.strategies;
 
-import com.prime.generator.core.InvalidRangeException;
+import com.prime.generator.core.HelperClass;
 import com.prime.generator.core.PrimeGenerator;
 import com.prime.generator.core.PrimeStrategy;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
 public class TrialDivisionStrategy implements PrimeGenerator {
-    public static final long MAX_END = 10_000_000L;
-    public static final long MAX_RANGE = 1_000_000;
-    @Override
-    public List<Long> generatePrimes(long start, long end) {
-        if (end < 2) {
-            return List.of();
-        }
-        validate(start, end);
-        List<Long> primes = new ArrayList<>();
+    private final HelperClass hc = new HelperClass();
 
-        if(start<=2L){
-            start=2L;
-            primes.add(2L);
+    @Override
+    public long[] generatePrimes(long start, long end) {
+        if(!hc.validate(start, end, getStrategy())){
+            return new long[0];
         }
-        long i=Math.max(start, 3L);
+
+        long startIdx = Math.max(start, 2L);
+
+        //Buffer initialize
+        long[] buffer = new long[hc.estimateCap(startIdx,end)];
+        int cnt = 0;
+
+        if(startIdx<=2L){
+            buffer[cnt++]=2L;
+        }
+        long i=Math.max(startIdx, 3L);
         if( i%2L == 0 ){
             i++;
         }
         for(; i<= end; i+=2L){
             if(isPrime(i)){
-                primes.add(i);
+                if(cnt == buffer.length){
+                    buffer=hc.growBuffer(buffer);
+                }
+                buffer[cnt++]=i;
             }
 //            Overflow guard
-//            if( end-i < 2L) break;
+            if( end-i < 2L) break;
         }
-        return primes;
+        return Arrays.copyOf(buffer, cnt);
     }
 
     @Override
     public PrimeStrategy getStrategy() {
         return PrimeStrategy.TRIAL_DIVISION;
-    }
-
-    private void validate(long start, long end){
-        if(start>end){
-            throw new InvalidRangeException("Start can not be greater than end");
-        }
-        if(end>MAX_END){
-            throw new InvalidRangeException("It exceed the maximum value allowed i.e "+MAX_END);
-        }
-        if(end-start+1 > MAX_RANGE){
-            throw new InvalidRangeException("It exceeds the maximum allowed range of "+MAX_RANGE);
-        }
     }
 
     private boolean isPrime(long num) {

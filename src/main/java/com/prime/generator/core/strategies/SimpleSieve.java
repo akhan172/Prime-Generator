@@ -1,20 +1,19 @@
 package com.prime.generator.core.strategies;
 
-import com.prime.generator.core.InvalidRangeException;
+import com.prime.generator.core.HelperClass;
 import com.prime.generator.core.PrimeGenerator;
 import com.prime.generator.core.PrimeStrategy;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 public class SimpleSieve implements PrimeGenerator {
-    public static final long MAX_END = 100_000_000L;
+
+    HelperClass hc = new HelperClass();
+
     @Override
-    public List<Long> generatePrimes(long start, long end) {
+    public long[] generatePrimes(long start, long end) {
         // Validation
-        validate(start, end);
-        if(end<2) return List.of();
+        if(!hc.validate(start, end, getStrategy())){
+            return new long[0];
+        }
 
         start=Math.max(start, 2L);
         int limit = (int)end;
@@ -22,9 +21,9 @@ public class SimpleSieve implements PrimeGenerator {
         // Bool array
         // false = prime, true = composite (avoids an extra Arrays.fill pass)
         boolean[] isComposite = new boolean[limit+1];
-
         isComposite[0]=true;
         isComposite[1]=true;
+
         //Marking all the even
         for(int i=4; i<=limit; i+=2){
             isComposite[i]=true;
@@ -38,22 +37,22 @@ public class SimpleSieve implements PrimeGenerator {
                 }
             }
         }
-        List<Long> primes = new ArrayList<>();
+
+        int cnt=0;
         for(int i=(int)start; i<= end; i++){
             if(!isComposite[i]){
-                primes.add((long)i);
+                cnt++;
+            }
+        }
+        long[] primes = new long[cnt];
+        cnt=0;
+        for(int i=(int)start; i<= end; i++){
+            if(!isComposite[i]){
+                primes[cnt++]=i;
             }
         }
         return primes;
 
-    }
-    private void validate(long start, long end){
-        if(start>end){
-            throw new InvalidRangeException("Start can not be greater than end");
-        }
-        if(end>MAX_END){
-            throw new InvalidRangeException("It exceeds the maximum allowed value i.e "+MAX_END);
-        }
     }
 
     @Override
