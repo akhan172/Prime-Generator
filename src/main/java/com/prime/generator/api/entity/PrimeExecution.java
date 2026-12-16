@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 
 @Entity
-@Table(name="prime_executions", indexes = {
-        @Index(name ="idx_exec_executed_at", columnList = "executed_at")
+@Table(name="prime_executions", indexes = { //id as tie-breaker
+        @Index(name ="idx_exec_executed_at", columnList = "executed_at, id")
 })
 @Getter
 @AllArgsConstructor

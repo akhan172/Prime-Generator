@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PrimeRepo extends JpaRepository<PrimeExecution, Long> {
-    Page<PrimeExecution> findAllByOrderByExecutedAtDesc(Pageable pageable);
+    Page<PrimeExecution> findAllByOrderByExecutedAtDescIdDesc(Pageable pageable);
 }

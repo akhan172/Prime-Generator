@@ -1,6 +1,8 @@
 package com.prime.generator.api.service.impl;
 
 import com.prime.generator.api.config.PrimeResilienceProperties;
+import com.prime.generator.api.dto.PagedResponse;
+import com.prime.generator.api.dto.PrimeExecutionDto;
 import com.prime.generator.api.dto.PrimeRequest;
 import com.prime.generator.api.dto.PrimeResponse;
 import com.prime.generator.api.entity.PrimeExecution;
@@ -11,10 +13,10 @@ import com.prime.generator.api.service.PrimeService;
 import com.prime.generator.engine.PrimeResult;
 import com.prime.generator.engine.PrimeRunner;
 import io.micrometer.core.instrument.MeterRegistry;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.TransactionException;
 import io.micrometer.core.instrument.Counter;
@@ -137,8 +139,11 @@ public class PrimeServiceImpl implements PrimeService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<PrimeExecution> getExecutionHistory(org.springframework.data.domain.Pageable pageable) {
-        return executionRepository.findAllByOrderByExecutedAtDesc(pageable);
+    public PagedResponse<PrimeExecutionDto> getExecutionHistory(Pageable pageable) {
+       Page<PrimeExecutionDto> page= executionRepository.
+               findAllByOrderByExecutedAtDescIdDesc(pageable)
+               .map(PrimeExecutionDto::from);
+       return PagedResponse.from(page);
 
     }
 }

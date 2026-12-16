@@ -40,7 +40,7 @@ public final class RangeValidator {
 
             case SEGMENT_SIEVE -> validateRange(start, end,
                     SEG_SIEVE_MAX_VALUE, SEG_SIEVE_MAX_RANGE,
-                    "Segmented sieve", "10^16", "10^7");
+                    "Segmented sieve", "10^14", "10^7");
 
             default -> throw new InvalidRangeException(
                     "Unsupported strategy: " + strategy);

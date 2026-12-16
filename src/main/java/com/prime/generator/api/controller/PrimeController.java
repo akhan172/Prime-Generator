@@ -1,5 +1,7 @@
 package com.prime.generator.api.controller;
 
+import com.prime.generator.api.dto.PagedResponse;
+import com.prime.generator.api.dto.PrimeExecutionDto;
 import com.prime.generator.api.dto.PrimeRequest;
 import com.prime.generator.api.dto.PrimeResponse;
 import com.prime.generator.api.entity.PrimeExecution;
@@ -34,7 +36,7 @@ public class PrimeController {
     }
 
     @GetMapping("/history")
-    public ResponseEntity<Page<PrimeExecution>> getExecutionHistory(
+    public ResponseEntity<PagedResponse<PrimeExecutionDto>> getExecutionHistory(
             @RequestParam(defaultValue = "0") @Min(0) int page) {
         //Fixed the page size
         Pageable pageable = PageRequest.of(page, PAGE_SIZE);
