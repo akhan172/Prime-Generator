@@ -280,10 +280,3 @@ All four strategies accept inclusive `long` bounds `[start, end]`, clamp `start`
 | `prime.bulkhead.retry-after-seconds` | `5` | `Retry-After` header seconds on `503` |
 | `prime.bulkhead.fast-lane.max-concurrent` / `acquire-timeout` | `32` / `10ms` | Fast-lane permits and wait limit |
 | `prime.bulkhead.heavy-lane.max-concurrent` / `acquire-timeout` | `4` / `50ms` | Heavy-lane permits and wait limit |
-
-## Known Notes
-
-- `src/main/resources/application.properties` is still present alongside `application.yml` and currently overrides `spring.application.name` to `generator` and `management.endpoints.web.exposure.include` to `health,metrics`.
-- `spring.flyway.*` properties are present in `application.yml`, though `flyway-core` and `db/migration` scripts are not in the project yet (`ddl-auto: update` manages the table).
-- `PrimeGeneratorTests.java` is a legacy print-only test class using `end = 40000000`, which throws `InvalidRangeException` for `TRIAL_DIVISION` (`TD_MAX_VALUE = 10^7`). Run `mvn -Dtest=PrimeEngineTest test` for the assertion-backed engine test suite.
-- `RangeValidator.validate` runs inside `PrimeRunner.run` after bulkhead permit acquisition, and `PrimeGeneratorRegistry()` (no-arg constructor) currently registers 3 strategies (missing `BitSetSieveOdd`), whereas `EngineConfig`, `PrimeCli`, and `PrimeEngineTest` register all 4 explicitly.
