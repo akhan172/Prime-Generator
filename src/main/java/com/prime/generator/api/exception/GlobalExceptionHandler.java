@@ -18,6 +18,7 @@ import java.util.Map;
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
     // 1. Domain validation errors from the core engine (e.g., start > end, exceeds strategy cap)
     @ExceptionHandler(InvalidRangeException.class)
     public ResponseEntity<ErrorResponse> handleInvalidRange(
