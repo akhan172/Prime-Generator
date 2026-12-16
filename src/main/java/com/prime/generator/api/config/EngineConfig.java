@@ -1,10 +1,10 @@
 package com.prime.generator.api.config;
 
-import com.prime.generator.core.PrimeGeneratorRegistry;
-import com.prime.generator.core.PrimeRunner;
-import com.prime.generator.core.strategies.SegmentSieve;
-import com.prime.generator.core.strategies.SimpleSieve;
-import com.prime.generator.core.strategies.TrialDivisionStrategy;
+import com.prime.generator.engine.PrimeGeneratorRegistry;
+import com.prime.generator.engine.PrimeRunner;
+import com.prime.generator.engine.strategies.SegmentSieve;
+import com.prime.generator.engine.strategies.SimpleSieve;
+import com.prime.generator.engine.strategies.TrialDivisionStrategy;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

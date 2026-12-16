@@ -1,7 +1,6 @@
-package com.prime.generator.core;
+package com.prime.generator.engine;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.Objects;
 
 

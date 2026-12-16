@@ -1,8 +1,8 @@
-package com.prime.generator.core;
+package com.prime.generator.engine;
 
-import com.prime.generator.core.strategies.SegmentSieve;
-import com.prime.generator.core.strategies.SimpleSieve;
-import com.prime.generator.core.strategies.TrialDivisionStrategy;
+import com.prime.generator.engine.strategies.SegmentSieve;
+import com.prime.generator.engine.strategies.SimpleSieve;
+import com.prime.generator.engine.strategies.TrialDivisionStrategy;
 
 import java.util.*;
 

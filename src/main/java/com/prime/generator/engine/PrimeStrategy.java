@@ -1,4 +1,4 @@
-package com.prime.generator.core;
+package com.prime.generator.engine;
 
 public enum PrimeStrategy {
     TRIAL_DIVISION,

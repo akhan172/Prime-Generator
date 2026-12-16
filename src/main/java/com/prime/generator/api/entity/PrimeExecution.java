@@ -1,6 +1,6 @@
 package com.prime.generator.api.entity;
 
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.PrimeStrategy;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

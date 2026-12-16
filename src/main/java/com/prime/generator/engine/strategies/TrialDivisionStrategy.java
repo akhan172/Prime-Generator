@@ -1,24 +1,23 @@
-package com.prime.generator.core.strategies;
+package com.prime.generator.engine.strategies;
 
-import com.prime.generator.core.HelperClass;
-import com.prime.generator.core.PrimeGenerator;
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.RangeValidator;
+import com.prime.generator.engine.PrimeGenerator;
+import com.prime.generator.engine.PrimeStrategy;
 
 import java.util.Arrays;
 
 public class TrialDivisionStrategy implements PrimeGenerator {
-    private final HelperClass hc = new HelperClass();
 
     @Override
     public long[] generatePrimes(long start, long end) {
-        if(!hc.validate(start, end, getStrategy())){
+        if(!RangeValidator.validate(start, end, getStrategy())){
             return new long[0];
         }
 
         long startIdx = Math.max(start, 2L);
 
         //Buffer initialize
-        long[] buffer = new long[hc.estimateCap(startIdx,end)];
+        long[] buffer = new long[PrimeBuffer.estimateCap(startIdx,end)];
         int cnt = 0;
 
         if(startIdx<=2L){
@@ -31,7 +30,7 @@ public class TrialDivisionStrategy implements PrimeGenerator {
         for(; i<= end; i+=2L){
             if(isPrime(i)){
                 if(cnt == buffer.length){
-                    buffer=hc.growBuffer(buffer);
+                    buffer=PrimeBuffer.growBuffer(buffer);
                 }
                 buffer[cnt++]=i;
             }

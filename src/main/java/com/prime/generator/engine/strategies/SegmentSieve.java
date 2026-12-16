@@ -1,20 +1,19 @@
-package com.prime.generator.core.strategies;
+package com.prime.generator.engine.strategies;
 
-import com.prime.generator.core.HelperClass;
-import com.prime.generator.core.PrimeGenerator;
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.RangeValidator;
+import com.prime.generator.engine.PrimeGenerator;
+import com.prime.generator.engine.PrimeStrategy;
 
 import java.util.Arrays;
 
 public class SegmentSieve implements PrimeGenerator {
 
     public static final long SEG_SIZE = 1_000_000;
-    private final HelperClass hc = new HelperClass();
     private final SimpleSieve simpleSieve = new SimpleSieve();
 
     @Override
     public long[] generatePrimes(long start, long end) {
-        if(!hc.validate(start, end, getStrategy())){
+        if(!RangeValidator.validate(start, end, getStrategy())){
             return new long[0];
         }
 
@@ -34,7 +33,7 @@ public class SegmentSieve implements PrimeGenerator {
         // Step-1
         long[] basePrimes = simpleSieve.generatePrimes(2L,  isqrt(end));
         // Buffer Array
-        long[] buffer = new long[hc.estimateCap(start, end)];
+        long[] buffer = new long[PrimeBuffer.estimateCap(start, end)];
         int cnt =0;
 
         boolean[] isComposite = new boolean[(int)SEG_SIZE];
@@ -65,7 +64,7 @@ public class SegmentSieve implements PrimeGenerator {
             for (long i = low; i <= high; i++) {
                 if (!isComposite[(int) (i - low)]) {
                    if(cnt == buffer.length){
-                       buffer= hc.growBuffer(buffer);
+                       buffer= PrimeBuffer.growBuffer(buffer);
                    }
                    buffer[cnt++]=i;
                 }

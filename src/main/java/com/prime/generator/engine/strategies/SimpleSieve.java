@@ -1,17 +1,15 @@
-package com.prime.generator.core.strategies;
+package com.prime.generator.engine.strategies;
 
-import com.prime.generator.core.HelperClass;
-import com.prime.generator.core.PrimeGenerator;
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.RangeValidator;
+import com.prime.generator.engine.PrimeGenerator;
+import com.prime.generator.engine.PrimeStrategy;
 
 public class SimpleSieve implements PrimeGenerator {
-
-    HelperClass hc = new HelperClass();
 
     @Override
     public long[] generatePrimes(long start, long end) {
         // Validation
-        if(!hc.validate(start, end, getStrategy())){
+        if(!RangeValidator.validate(start, end, getStrategy())){
             return new long[0];
         }
 

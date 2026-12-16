@@ -1,7 +1,7 @@
 package com.prime.generator.api.dto;
 
-import com.prime.generator.core.PrimeResult;
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.PrimeResult;
+import com.prime.generator.engine.PrimeStrategy;
 
 import java.time.Instant;
 

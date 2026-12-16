@@ -4,16 +4,14 @@ import com.prime.generator.api.dto.PrimeRequest;
 import com.prime.generator.api.dto.PrimeResponse;
 import com.prime.generator.api.entity.PrimeExecution;
 import com.prime.generator.api.repository.PrimeRepo;
-import com.prime.generator.core.PrimeResult;
-import com.prime.generator.core.PrimeRunner;
+import com.prime.generator.engine.PrimeResult;
+import com.prime.generator.engine.PrimeRunner;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.print.Pageable;
 import java.time.Instant;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

@@ -1,6 +1,4 @@
-package com.prime.generator.core;
-
-import java.util.List;
+package com.prime.generator.engine;
 
 public interface PrimeGenerator {
     long[] generatePrimes(long start, long end);

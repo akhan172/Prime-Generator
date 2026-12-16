@@ -1,7 +1,7 @@
 package com.prime.generator.api.exception;
 
 import com.prime.generator.api.dto.ErrorResponse;
-import com.prime.generator.core.InvalidRangeException;
+import com.prime.generator.engine.exceptions.InvalidRangeException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;

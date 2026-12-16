@@ -1,7 +1,8 @@
-package com.prime.generator.core.cli;
+package com.prime.generator.cli;
 
-import com.prime.generator.core.*;
-import com.prime.generator.core.strategies.*;
+import com.prime.generator.engine.*;
+import com.prime.generator.engine.exceptions.InvalidRangeException;
+import com.prime.generator.engine.strategies.*;
 
 import java.util.List;
 import java.util.Locale;

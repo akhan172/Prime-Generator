@@ -1,9 +1,13 @@
-package com.prime.generator.core;
+package com.prime.generator.engine;
+
+import com.prime.generator.engine.exceptions.InvalidRangeException;
 
 import java.util.Arrays;
 import java.util.Objects;
 
-public class HelperClass {
+public final class RangeValidator {
+
+    private RangeValidator() { }   // utility class, not instantiable
 
     public static final long TD_MAX_VALUE = 10_000_000L;              // 10^7
     public static final long TD_MAX_RANGE = 1_000_000L;               // 10^6
@@ -11,10 +15,10 @@ public class HelperClass {
     public static final long SIMPLE_SIEVE_MAX_VALUE = 100_000_000L;   // 10^8
     public static final long SIMPLE_SIEVE_MAX_RANGE = 100_000_000L;   // 10^8
 
-    public static final long SEG_SIEVE_MAX_VALUE = 10_000_000_000_000_000L; // 10^16
+    public static final long SEG_SIEVE_MAX_VALUE = 1_000_000_000_000_000L; // 10^15
     public static final long SEG_SIEVE_MAX_RANGE = 10_000_000L;             // 10^7
 
-    public boolean validate(long start, long end, PrimeStrategy strategy) {
+    public static boolean validate(long start, long end, PrimeStrategy strategy) {
         Objects.requireNonNull(strategy, "Strategy must not be null");
 
         if (start > end) {
@@ -44,9 +48,9 @@ public class HelperClass {
         return true;
     }
 
-    private void validateRange(long start, long end,
-                               long maxValue, long maxRange,
-                               String name, String maxValueLabel, String maxRangeLabel) {
+    private static void validateRange(long start, long end,
+                                      long maxValue, long maxRange,
+                                      String name, String maxValueLabel, String maxRangeLabel) {
         if (end > maxValue) {
             throw new InvalidRangeException(
                     name + ": end exceeds maximum allowed value of " + maxValueLabel);
@@ -56,24 +60,5 @@ public class HelperClass {
             throw new InvalidRangeException(
                     name + ": range exceeds maximum allowed span of " + maxRangeLabel);
         }
-    }
-
-    public int estimateCap(long start, long end){
-        long span = end-start+1;
-        if(end<16L){
-            return (int)span;
-        }
-        double estimate = (span/Math.log(end))*1.2+16;
-        return (int) Math.min(span, Math.max(16L, (long)estimate));
-    }
-
-    public long[] growBuffer(long[] buffer){
-        long doubled = (long) buffer.length * 2;
-        int newLen = (int) Math.min(doubled, Integer.MAX_VALUE - 8);
-        if (newLen <= buffer.length) {
-            throw new IllegalStateException("Prime count exceeds maximum array size");
-        }
-        buffer = Arrays.copyOf(buffer, newLen);
-        return buffer;
     }
 }

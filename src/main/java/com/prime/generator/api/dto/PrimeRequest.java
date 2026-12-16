@@ -1,6 +1,6 @@
 package com.prime.generator.api.dto;
 
-import com.prime.generator.core.PrimeStrategy;
+import com.prime.generator.engine.PrimeStrategy;
 import jakarta.validation.constraints.NotNull;
 
 public record PrimeRequest(
