@@ -1,0 +1,22 @@
+package com.prime.generator.api.dto;
+
+import java.time.Instant;
+import java.util.Map;
+
+public record ErrorResponse(
+        Instant timeStamp,
+        int status,
+        String error,
+        String message,
+        String path,
+        Map<String, String> fieldErrors
+) {
+    public static ErrorResponse of(int status, String error, String message, String path){
+        return new ErrorResponse(Instant.now(), status, error, message, path, null);
+    }
+
+    public static ErrorResponse ofValidation(String message, String path, Map<String, String> fieldErrors){
+        return new ErrorResponse(Instant.now(), 400, "Validation Failed", message, path, fieldErrors);
+    }
+
+}

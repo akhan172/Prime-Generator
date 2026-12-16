@@ -21,6 +21,15 @@ public class SegmentSieve implements PrimeGenerator {
         // neglecting all negatives
         start = Math.max(start,2);
 
+        //Primary check for small range up to 3 as end<4 would get sieve out
+        if (end < 4) {
+            int n = (int) (end - start + 1);
+            long[] primes = new long[n];
+            for (int k = 0; k < n; k++) {
+                primes[k] = start + k;
+            }
+            return primes;
+        }
 
         // Step-1
         long[] basePrimes = simpleSieve.generatePrimes(2L,  isqrt(end));
