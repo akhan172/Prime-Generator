@@ -8,7 +8,7 @@ public class SimpleSieve implements PrimeGenerator {
 
     @Override
     public long[] generatePrimes(long start, long end) {
-        // Validation
+//        // Validation
         if(!RangeValidator.validate(start, end, getStrategy())){
             return new long[0];
         }

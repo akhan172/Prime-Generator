@@ -15,6 +15,9 @@ public final class RangeValidator {
     public static final long SIMPLE_SIEVE_MAX_VALUE = 100_000_000L;   // 10^8
     public static final long SIMPLE_SIEVE_MAX_RANGE = 100_000_000L;   // 10^8
 
+    public static final long BITSET_SIEVE_MAX_VALUE = 500_000_000L;   // 5x10^8
+    public static final long BITSET_SIEVE_MAX_RANGE = 500_000_000L;       // 5 * 10^8
+
     public static final long SEG_SIEVE_MAX_VALUE = 100_000_000_000_000L; // 10^14
     public static final long SEG_SIEVE_MAX_RANGE = 10_000_000L;             // 10^7
 
@@ -38,6 +41,9 @@ public final class RangeValidator {
                     SIMPLE_SIEVE_MAX_VALUE, SIMPLE_SIEVE_MAX_RANGE,
                     "Simple sieve", "10^8", "10^8");
 
+            case BITSET_SIEVE -> validateRange(start, end,
+                    BITSET_SIEVE_MAX_VALUE, BITSET_SIEVE_MAX_RANGE,
+                    "BitSet sieve", "5 * 10^8", "5 * 10^8");
             case SEGMENT_SIEVE -> validateRange(start, end,
                     SEG_SIEVE_MAX_VALUE, SEG_SIEVE_MAX_RANGE,
                     "Segmented sieve", "10^14", "10^7");

@@ -13,6 +13,7 @@ public final class PrimeCli {
             new PrimeGeneratorRegistry(List.of(
                     new TrialDivisionStrategy(),
                     new SimpleSieve(),
+                    new BitSetSieveOdd(),
                     new SegmentSieve())));
 
     public static void main(String[] args) {
@@ -101,7 +102,7 @@ public final class PrimeCli {
         out.println("""
                 Usage: prime-cli <strategy> <start> <end> [--list]
 
-                  strategy   TRIAL_DIVISION | SIMPLE_SIEVE | SEGMENT_SIEVE
+                  strategy   TRIAL_DIVISION | SIMPLE_SIEVE | BITSET_SIEVE | SEGMENT_SIEVE
                   start      inclusive lower bound (long)
                   end        inclusive upper bound (long)
                   --list     also print the primes 

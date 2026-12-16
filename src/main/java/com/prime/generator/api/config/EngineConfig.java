@@ -2,6 +2,7 @@ package com.prime.generator.api.config;
 
 import com.prime.generator.engine.PrimeGeneratorRegistry;
 import com.prime.generator.engine.PrimeRunner;
+import com.prime.generator.engine.strategies.BitSetSieveOdd;
 import com.prime.generator.engine.strategies.SegmentSieve;
 import com.prime.generator.engine.strategies.SimpleSieve;
 import com.prime.generator.engine.strategies.TrialDivisionStrategy;
@@ -17,7 +18,8 @@ public class EngineConfig {
         return new PrimeGeneratorRegistry(List.of(
                 new TrialDivisionStrategy(),
                 new SimpleSieve(),
-                new SegmentSieve()
+                new SegmentSieve(),
+                new BitSetSieveOdd()
         ));
     }
 

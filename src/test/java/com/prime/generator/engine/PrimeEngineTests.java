@@ -1,6 +1,7 @@
 package com.prime.generator.engine;
 
 import com.prime.generator.engine.exceptions.InvalidRangeException;
+import com.prime.generator.engine.strategies.BitSetSieveOdd;
 import com.prime.generator.engine.strategies.SegmentSieve;
 import com.prime.generator.engine.strategies.SimpleSieve;
 import com.prime.generator.engine.strategies.TrialDivisionStrategy;
@@ -19,6 +20,7 @@ class PrimeEngineTest {
     private final PrimeGeneratorRegistry registry = new PrimeGeneratorRegistry(List.of(
             new TrialDivisionStrategy(),
             new SimpleSieve(),
+            new BitSetSieveOdd(),
             new SegmentSieve()));
 
     // ------------Source of truth to test against-------
@@ -82,7 +84,7 @@ class PrimeEngineTest {
 
     /** Trial division is capped at 10^7 end / 10^6 span, so only the sieves run this. */
     @ParameterizedTest
-    @EnumSource(value = PrimeStrategy.class, names = {"SIMPLE_SIEVE", "SEGMENT_SIEVE"})
+    @EnumSource(value = PrimeStrategy.class, names = {"SIMPLE_SIEVE","BITSET_SIEVE", "SEGMENT_SIEVE"})
     void knownCountAtTenMillion(PrimeStrategy strategy) {
         assertEquals(664_579, run(strategy, 1, 10_000_000).length);
     }
@@ -121,6 +123,20 @@ class PrimeEngineTest {
         // Only the rejected side is run: accepting 10^8 would allocate ~100 MB.
         assertThrows(InvalidRangeException.class,
                 () -> run(PrimeStrategy.SIMPLE_SIEVE, 100_000_000, 100_000_001));
+    }
+
+    @Test
+    void bitSetSieveEndCap() {
+        // Only the rejected side is run: accepting 5 * 10^8 would allocate ~242 MB.
+        assertThrows(InvalidRangeException.class,
+                () -> run(PrimeStrategy.BITSET_SIEVE, 500_000_000L, 500_000_001L));
+    }
+
+    @Test
+    void bitSetSieveWordBoundaries() {
+        // Odd indices 63 and 64 straddle the 64-bit long word boundary (2*63+3 = 129, 2*64+3 = 131)
+        assertArrayEquals(naive(125, 135), run(PrimeStrategy.BITSET_SIEVE, 125, 135));
+        assertArrayEquals(naive(2, 131), run(PrimeStrategy.BITSET_SIEVE, 2, 131));
     }
 
     @Test

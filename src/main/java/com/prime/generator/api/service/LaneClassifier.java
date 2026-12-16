@@ -31,6 +31,9 @@ public class LaneClassifier {
             // Every call builds a base sieve of size sqrt(end), however narrow the window is.
             case SEGMENT_SIEVE -> isNarrow && end / maxEnd <= maxEnd;
 
+            // Memory is long[(end / 2) / 64]
+            case BITSET_SIEVE -> end <= maxEnd * 16L;
+
             // CPU-bound, cost is about span * sqrt(end); memory is negligible.
             case TRIAL_DIVISION -> isNarrow && end <= maxEnd;
 

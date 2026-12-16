@@ -1,5 +1,6 @@
 package com.prime.generator.engine;
 
+import com.prime.generator.engine.strategies.BitSetSieveOdd;
 import com.prime.generator.engine.strategies.SegmentSieve;
 import com.prime.generator.engine.strategies.SimpleSieve;
 import com.prime.generator.engine.strategies.TrialDivisionStrategy;
@@ -11,12 +12,13 @@ public class PrimeGeneratorTests {
     private final PrimeGeneratorRegistry registry = new PrimeGeneratorRegistry(List.of(
             new TrialDivisionStrategy(),
             new SimpleSieve(),
-            new SegmentSieve()
+            new SegmentSieve(),
+            new BitSetSieveOdd()
     ));
     final PrimeRunner primeRunner= new PrimeRunner(registry);
 
     long start = 3;
-    long end = 3;
+    long end = 40000000;
     @Test
     void runnerTest(){
         PrimeResult pr = primeRunner.run(PrimeStrategy.TRIAL_DIVISION, start, end);
@@ -40,6 +42,16 @@ public class PrimeGeneratorTests {
     @Test
     void segmentRunnerTest(){
         PrimeResult pr = primeRunner.run(PrimeStrategy.SEGMENT_SIEVE, start, end);
+        System.out.println("Prime numbers in range "+start+" and "+end);
+        System.out.println("------------------------------------------------------------------");
+        System.out.println(pr.strategy());
+        System.out.println(pr.count());
+        System.out.println(pr.elapsed());
+    }
+
+    @Test
+    void bitsetRunnerTest(){
+        PrimeResult pr = primeRunner.run(PrimeStrategy.BITSET_SIEVE, start, end);
         System.out.println("Prime numbers in range "+start+" and "+end);
         System.out.println("------------------------------------------------------------------");
         System.out.println(pr.strategy());

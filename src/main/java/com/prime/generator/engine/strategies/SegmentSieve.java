@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class SegmentSieve implements PrimeGenerator {
 
     public static final long SEG_SIZE = 1_000_000;
-    private final SimpleSieve simpleSieve = new SimpleSieve();
+    private final BitSetSieveOdd bitsetSieve = new BitSetSieveOdd();
 
     @Override
     public long[] generatePrimes(long start, long end) {
@@ -31,7 +31,7 @@ public class SegmentSieve implements PrimeGenerator {
         }
 
         // Step-1
-        long[] basePrimes = simpleSieve.generatePrimes(2L,  isqrt(end));
+        long[] basePrimes = bitsetSieve.generatePrimes(2L,  isqrt(end));
         // Buffer Array
         long[] buffer = new long[PrimeBuffer.estimateCap(start, end)];
         int cnt =0;
