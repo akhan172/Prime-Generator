@@ -1,4 +1,4 @@
-package com.prime.generator.cli;
+package com.prime.generator.core.cli;
 
 import com.prime.generator.core.*;
 import com.prime.generator.core.strategies.*;
@@ -103,7 +103,7 @@ public final class PrimeCli {
                   strategy   TRIAL_DIVISION | SIMPLE_SIEVE | SEGMENT_SIEVE
                   start      inclusive lower bound (long)
                   end        inclusive upper bound (long)
-                  --list     also print the primes (capped at 100000)
+                  --list     also print the primes 
                 """);
     }
 }
