@@ -1,8 +1,6 @@
 prime:
   bulkhead:
     # Sized for -Xmx1g, 2 cores. usable = 0.5 * 1 GB.
-    # heavy = 0.75 * usable / ~146 MB (SIMPLE_SIEVE worst case, estimated) = 2
-    # fast  = min(2 * cores, 0.25 * usable / 16 MB) = 4
     fast-lane:
       max-concurrent: 4
       acquire-timeout: 10ms

@@ -27,7 +27,6 @@ import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class PrimeServiceImpl implements PrimeService {
 
     private final PrimeRunner primeRunner;

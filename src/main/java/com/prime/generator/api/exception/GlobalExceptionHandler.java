@@ -6,15 +6,19 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,7 +27,24 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler{
 
-    // 1. Domain validation errors from the core engine
+    //Busy Server error -> 503 + retry after
+    @ExceptionHandler(ServerBusyException.class)
+    public ResponseEntity<ErrorResponse> handleServerBusy(
+            ServerBusyException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse body = ErrorResponse.of(
+                HttpStatus.SERVICE_UNAVAILABLE.value(),
+                "Service Unavailable",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfter()))
+                .body(body);
+    }
+
+    // Domain validation errors from the core engine
     @ExceptionHandler(InvalidRangeException.class)
     public ResponseEntity<ErrorResponse> handleInvalidRange(
             InvalidRangeException ex,
@@ -38,7 +59,7 @@ public class GlobalExceptionHandler{
         return ResponseEntity.badRequest().body(body);
     }
 
-    // 2. @Valid / @NotNull failures on Request
+    // @Valid / @NotNull failures on Request
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(
             MethodArgumentNotValidException ex,
@@ -56,7 +77,7 @@ public class GlobalExceptionHandler{
         );
         return ResponseEntity.badRequest().body(body);
     }
-    // 3. @Validated failures on @RequestParam / @PathVariable (e.g., ?page=-1)
+    // @Validated failures on @RequestParam / @PathVariable (e.g., ?page=-1)
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ErrorResponse> handleConstraintViolation(
             ConstraintViolationException ex,
@@ -77,7 +98,7 @@ public class GlobalExceptionHandler{
         return ResponseEntity.badRequest().body(body);
     }
 
-    // 4. Wrong query/path parameter type (e.g., ?page=diowhdn)
+    // Wrong query/path parameter type (e.g., ?page=diowhdn)
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleTypeMismatch(
             MethodArgumentTypeMismatchException ex,
@@ -102,7 +123,7 @@ public class GlobalExceptionHandler{
         return ResponseEntity.badRequest().body(body);
     }
 
-    // 5. Malformed JSON, wrong types (e.g., "start": "abc"), or invalid PrimeStrategy enum value
+    // Malformed JSON, wrong types (e.g., "start": "abc"), or invalid PrimeStrategy enum value
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadableMessage(
             HttpMessageNotReadableException ex,
@@ -116,8 +137,52 @@ public class GlobalExceptionHandler{
         );
         return ResponseEntity.badRequest().body(body);
     }
+    // Wrong HTTP call (405) or unknown endpoint path (404)
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleMethodNotSupported(
+            HttpRequestMethodNotSupportedException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse body = ErrorResponse.of(
+                HttpStatus.METHOD_NOT_ALLOWED.value(),
+                "Method Not Allowed",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(body);
+    }
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(
+            NoResourceFoundException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse body = ErrorResponse.of(
+                HttpStatus.NOT_FOUND.value(),
+                "Not Found",
+                "Endpoint not found: " + request.getRequestURI(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
 
-    // 6. Fallback for unexpected server/database errors (prevents leaking internal stack traces)
+    // Database outage on non-best-effort read paths (e.g., GET /history)
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<ErrorResponse> handleDatabaseError(
+            DataAccessException ex,
+            HttpServletRequest request
+    ) {
+        log.error("Database access failure on {}", request.getRequestURI(), ex);
+        ErrorResponse body = ErrorResponse.of(
+                HttpStatus.SERVICE_UNAVAILABLE.value(),
+                "Database Unavailable",
+                "Execution history is temporarily unavailable. Please retry later.",
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header(HttpHeaders.RETRY_AFTER, "5")
+                .body(body);
+    }
+    // Fallback for unexpected server/database errors (prevents leaking internal stack traces)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(
             Exception ex,

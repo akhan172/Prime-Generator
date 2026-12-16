@@ -1,5 +1,8 @@
 package com.prime.generator.api.exception;
 
+import lombok.Getter;
+
+@Getter
 public class ServerBusyException extends RuntimeException{
     private final int retryAfter;
 
