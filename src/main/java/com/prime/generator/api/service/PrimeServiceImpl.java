@@ -7,9 +7,11 @@ import com.prime.generator.api.repository.PrimeRepo;
 import com.prime.generator.core.PrimeResult;
 import com.prime.generator.core.PrimeRunner;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.awt.print.Pageable;
 import java.time.Instant;
 import java.util.List;
 
@@ -45,8 +47,10 @@ public class PrimeServiceImpl implements PrimeService{
         return PrimeResponse.from(result, executedAt);
     }
 
+    @Override
     @Transactional(readOnly = true)
-    public List<PrimeExecution> getExecutionHistory() {
-        return executionRepository.findAllByOrderByExecutedAtDesc();
+    public Page<PrimeExecution> getExecutionHistory(org.springframework.data.domain.Pageable pageable) {
+        return executionRepository.findAllByOrderByExecutedAtDesc(pageable);
+
     }
 }
