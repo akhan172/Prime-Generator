@@ -10,7 +10,9 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 
 @Entity
-@Table(name="prime_executions")
+@Table(name="prime_executions", indexes = {
+        @Index(name ="idx_exec_executed_at", columnList = "executed_at")
+})
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
@@ -35,7 +37,7 @@ public class PrimeExecution {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "algorithm", nullable = false, length = 32, updatable = false)
-    private PrimeStrategy algorithm;
+    private PrimeStrategy strategy;
 
     @Column(name = "primes_count", nullable = false, updatable = false)
     private int primesCount;

@@ -15,7 +15,7 @@ public final class RangeValidator {
     public static final long SIMPLE_SIEVE_MAX_VALUE = 100_000_000L;   // 10^8
     public static final long SIMPLE_SIEVE_MAX_RANGE = 100_000_000L;   // 10^8
 
-    public static final long SEG_SIEVE_MAX_VALUE = 1_000_000_000_000_000L; // 10^15
+    public static final long SEG_SIEVE_MAX_VALUE = 100_000_000_000_000L; // 10^14
     public static final long SEG_SIEVE_MAX_RANGE = 10_000_000L;             // 10^7
 
     public static boolean validate(long start, long end, PrimeStrategy strategy) {

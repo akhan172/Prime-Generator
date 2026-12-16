@@ -36,7 +36,7 @@ public class PrimeController {
     @GetMapping("/history")
     public ResponseEntity<Page<PrimeExecution>> getExecutionHistory(
             @RequestParam(defaultValue = "0") @Min(0) int page) {
-        //Capping the page size
+        //Fixed the page size
         Pageable pageable = PageRequest.of(page, PAGE_SIZE);
         return ResponseEntity.ok(primeService.getExecutionHistory(pageable));
     }
