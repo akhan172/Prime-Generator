@@ -6,15 +6,12 @@ spring:
     url: jdbc:postgresql://localhost:5432/primedb
     username: postgres
     password: root
-    driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: PrimeHikariPool
       maximum-pool-size: 10
       minimum-idle: 2
       connection-timeout: 1500
       validation-timeout: 1000
-      idle-timeout: 300000
-      max-lifetime: 1800000
       data-source-properties:
         socketTimeout: 3             # PostgreSQL JDBC socket read timeout in seconds
         connectTimeout: 2            # PostgreSQL JDBC TCP connect timeout in seconds
@@ -27,15 +24,6 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
-
-  flyway:
-    enabled: true
-    baseline-on-migrate: false
-    locations: classpath:db/migration
-
-  h2:
-    console:
-      enabled: false
 
 server:
   port: 8080
@@ -56,16 +44,10 @@ management:
     health:
       probes:
         enabled: true
-      show-details: when-authorized
-  health:
-    livenessstate:
-      enabled: true
-    readinessstate:
-      enabled: true
-
-  endpoint.health.group.readiness:
-    include: readinessState,diskSpace
-    show-details: never
+      group:
+        readiness:
+          include: readinessState,diskSpace
+          show-details: never
 
 prime:
   bulkhead:
